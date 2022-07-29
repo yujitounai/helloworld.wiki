@@ -14,3 +14,7 @@
 https://github.com/DiogoMRSilva/websitesVulnerableToSSTI
 
 https://github.com/carlospolop/hacktricks/blob/master/pentesting-web/ssti-server-side-template-injection/README.md
+
+https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Server%20Side%20Template%20Injection
+
+https://book.hacktricks.xyz/pentesting-web/ssti-server-side-template-injection
