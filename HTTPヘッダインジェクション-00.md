@@ -7,3 +7,5 @@ CORSヘッダ
 改行が2つ入れられるとbodyを作成可能 lead to XSS
 
 CWE-113: Improper Neutralization of CRLF Sequences in HTTP Headers ('HTTP Response Splitting')
+
+php/nodejsはヘッダ出力の時に改行をカットするので原理的にできないようになっているはず

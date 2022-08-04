@@ -8,7 +8,19 @@ package main
 import (
   "html/template"
   "net/http"
+  "os/exec"
 )
+
+type Person string
+
+func (p Person) Secret (test string) string {
+	out, _ := exec.Command(test).CombinedOutput()
+	return string(out)
+}
+
+func (p Person) Label (test string) string {
+	return "This is " + string(test)
+}
 
 func handler(w http.ResponseWriter, r *http.Request) {
   //var name = ""
@@ -24,7 +36,7 @@ func handler(w http.ResponseWriter, r *http.Request) {
 
   t := template.New("main") //name of the template is main
   t, _ = t.Parse(tmpl) // parsing of template string
-  t.Execute(w, "Hello")
+  t.Execute(w, Person("Gus"))
 }
 
 func main() {
@@ -44,52 +56,9 @@ func main() {
 
 `{{define "T1"}}<script>alert(1)</script>{{end}} {{template "T1"}}`
 
+### テンプレートがOSコマンド実行してる
+
+`{{.Secret "id"}}`
+
 
 ## 参考
-
-http://blog.takemyhand.xyz/2020/05/ssti-breaking-gos-template-engine-to.html
-
-```
-package main
-
-import (
-	"fmt"
-	"html/template"
-	"net/http"
-)
-
-type User struct {
-	ID       int
-	Email    string
-	Password string
-}
-
-func (u User) getPassword() string {
-	return u.Password
-}
-
-func main() {
-	var user1 = &User{1, "ameya@gmail.com", "ameya#123"}
-
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		var tmpl = fmt.Sprintf(`
-<html>
-<head>
-<title>SSTI</title>
-</head>
-<h1>SSTI Research</h1>
-<h2>No search results for %s</h2>
-<h2> Hi {{ .Email }}<h2>
-</html>`, r.URL.Query()["q"][0])
-
-		t, err := template.New("page").Parse(tmpl)
-
-		if err != nil {
-			fmt.Println(err)
-		}
-
-		t.Execute(w, &user1)
-	})
-	http.ListenAndServe(":80", nil)
-}
-```

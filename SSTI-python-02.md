@@ -37,6 +37,13 @@ def index(request):
     return HttpResponse(template.render(context))
 ```
 
+Dockerfile
+```
+FROM python:3
+COPY src/ /home
+RUN pip3 install django
+```
+
 ## 攻撃する方法
 
 `{% debug %}`

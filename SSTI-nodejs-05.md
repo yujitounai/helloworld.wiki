@@ -3,7 +3,6 @@
 ## 脆弱なソースコード　（nodejs vue/vue-server-renderer)
 
 ```
-//Same for all javascritp template tengines
 const express = require('express')
 var bodyParser = require('body-parser');
 const app = express()
@@ -13,7 +12,7 @@ app.use(bodyParser.urlencoded({ extended: true }));
 //Dependent of Templating engine
 const Vue = require('vue');
 const renderer = require('vue-server-renderer').createRenderer()
-const port = 5068
+const port = 5066
 function getHTML(input){
     var pre_template =`<!DOCTYPE html><html><body>
     <form action="/" method="post">
@@ -55,15 +54,9 @@ app.listen(port, (err) => {
 FROM node:6
 COPY src/ /home
 RUN npm install
-RUN /home/requirements.sh
-```
-
-- requirements.sh
-
-```
-npm install express@4.18.1
-npm install vue@2.7.8
-npm install vue-server-renderer@2.7.8
+RUN npm install express@4.18.1
+RUN npm install vue@2.7.8
+RUN npm install vue-server-renderer@2.7.8
 ```
 
 
