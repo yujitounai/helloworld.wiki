@@ -1,5 +1,8 @@
 ## SSRF
 
+
+## 脆弱なソースコード(php)
+
 ```
 <?php
 if (isset($_GET['url'])){
@@ -19,6 +22,8 @@ if (isset($_GET['url'])){
 </form>
 </div>
 ```
+
+## 攻撃方法
 
 `ssrf-01.php?url=http://192.168.5.1/`
 
