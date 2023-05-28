@@ -15,3 +15,7 @@
 CWE-113: Improper Neutralization of CRLF Sequences in HTTP Headers ('HTTP Response Splitting')
 
 php/nodejsはヘッダ出力の時に改行をカットするので原理的にできないようになっているはず
+
+## 資料
+
+https://joshuaprovoste.com/crlf-injection-payloads/

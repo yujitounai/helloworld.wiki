@@ -23,3 +23,8 @@ https://graneed.hatenablog.com/entry/2021/08/09/115452
 ## WebSocket経由のHTTP Request Smuggling
 
 https://github.com/0ang3el/websocket-smuggle
+
+
+https://gosecure.github.io/request-smuggling-workshop/#0
+
+https://www.youtube.com/watch?v=HJWVPMdsrFA

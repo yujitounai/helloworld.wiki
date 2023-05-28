@@ -1,6 +1,6 @@
 # HTTPヘッダインジェクション/HTTP response header injection
 
-最初にHTTP/1.1を挿入する必要があるCRLFインジェクション
+最初にHTTP/1.1を挿入する必要があるCRLFインジェクション(CVE-2019-9947)
 
 ## 脆弱なソースコード (python3.7.2以下)
 
